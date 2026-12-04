@@ -260,6 +260,11 @@
     }
     function renderGraph() {
       var nodes = state.graph.nodes || [], edges = state.graph.edges || [];
+      // SC-019 (opt-in per device): the shared research graph runtime may draw instead; the list below is unchanged.
+      var sharedGraph = host && host.SCResearchConsoleSharedGraph;
+      if (sharedGraph && sharedGraph.enabled()) sharedGraph.render($("rs-graph-svg"), state.graph, inspect).then(function (drawn) { if (!drawn) drawColumns(); });
+      else drawColumns();
+      function drawColumns() {
       var cols = {}, order = [];
       nodes.forEach(function (n) {
         var k = KIND_ORDER.indexOf(n.kind) >= 0 ? n.kind : "other";
@@ -301,6 +306,7 @@
         svg.append(g);
       });
       $("rs-graph-svg").replaceChildren(nodes.length ? svg : h("p", {"class": "console-fine", text: "No objects yet."}));
+      }
       $("rs-graph-list").replaceChildren(h("details", {}, h("summary", {text: nodes.length + " objects, " + edges.length + " relations (list)"}),
         h("ul", {}, edges.map(function (e) {
           var name = function (id) { var n = nodes.filter(function (x) { return x.id === id; })[0]; return n ? n.kind + " “" + n.title + "”" : id; };

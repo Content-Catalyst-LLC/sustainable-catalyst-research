@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://sustainablecatalyst.com/schemas/sc-shared-research-graph-1.1.schema.json",
+ "title": "Shared research graph (sc-shared-research-graph/1.0, revision 1.1 optional fields)",
+ "description": "Language-neutral form of the contract implemented by Workspace backend/app/shared_research_graph_contract.py (SC-019). Revision 1.1 fields are optional, so every 1.0 graph is valid. Producers supply scientific values; the runtime only displays them. Additional properties are allowed so products can carry their own context.",
+ "type": "object",
+ "required": ["nodes", "edges"],
+ "properties": {
+  "schema": {"const": "sc-shared-research-graph/1.0"},
+  "contractRevision": {"type": "string", "pattern": "^1\\.[0-9]+$"},
+  "graphId": {"type": "string"},
+  "sourceProduct": {"type": "string"},
+  "project": {"type": "object", "properties": {"id": {"type": ["string", "null"]}, "title": {"type": "string"}}},
+  "lens": {"type": "string"},
+  "availableLenses": {"type": "array", "items": {"type": "string"}},
+  "publicDemo": {"type": "boolean"},
+  "graphFingerprint": {"type": ["string", "null"]},
+  "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+  "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+  "communities": {"type": "array", "items": {"type": "object", "required": ["id"], "properties": {
+   "id": {"type": "string"}, "label": {"type": "string"}, "topics": {"type": "integer", "minimum": 0},
+   "publications": {"type": "integer", "minimum": 0}, "membershipStability": {"$ref": "#/$defs/unitOrNull"},
+   "uncertain": {"type": "boolean"}}}},
+  "semantics": {"type": "object", "properties": {"uncertainBelow": {"type": "number", "minimum": 0, "maximum": 1},
+   "edgeWeight": {"type": "string"}, "membershipStability": {"type": "string"}}},
+  "analysis": {"type": "object"},
+  "limitations": {"type": "array", "items": {"type": "string"}},
+  "guardrails": {"type": "object"},
+  "boundaries": {"type": "object", "properties": {"automaticTruthDetermination": {"const": false},
+   "automaticCausalityInference": {"const": false}}}
+ },
+ "$defs": {
+  "unitOrNull": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+  "node": {"type": "object", "required": ["id"], "properties": {
+   "id": {"type": "string", "minLength": 1}, "kind": {"type": "string"}, "group": {"type": "string"},
+   "label": {"type": "string"}, "summary": {"type": "string"}, "sourceProduct": {"type": "string"},
+   "authority": {"type": "string"},
+   "community": {"type": "string"},
+   "secondaryCommunities": {"type": "array", "items": {"type": "object", "required": ["community"], "properties": {
+    "community": {"type": "string"}, "share": {"$ref": "#/$defs/unitOrNull"}}}},
+   "membershipStability": {"$ref": "#/$defs/unitOrNull"},
+   "primaryShare": {"$ref": "#/$defs/unitOrNull"},
+   "uncertain": {"type": "boolean"}}},
+  "edge": {"type": "object", "required": ["source", "target"], "properties": {
+   "source": {"type": "string", "minLength": 1}, "target": {"type": "string", "minLength": 1},
+   "relation": {"type": "string"},
+   "explicit": {"type": "boolean", "description": "true: documented relationship; false: inferred (rendered dashed)"},
+   "directed": {"type": "boolean"},
+   "weight": {"type": ["number", "null"], "minimum": 0},
+   "weightBasis": {"type": "string"}, "evidenceStrength": {"type": "string"},
+   "share": {"$ref": "#/$defs/unitOrNull"}, "uncertain": {"type": "boolean"}}}
+ }
+}
