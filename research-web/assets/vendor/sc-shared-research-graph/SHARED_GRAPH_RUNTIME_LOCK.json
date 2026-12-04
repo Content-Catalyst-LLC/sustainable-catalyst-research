@@ -1,0 +1,41 @@
+{
+ "schema": "sc-shared-research-graph-runtime-lock/1.0",
+ "package": "@sustainable-catalyst/shared-research-graph",
+ "runtimeVersion": "3.84.0",
+ "contract": "sc-shared-research-graph/1.0",
+ "contractRevision": "1.1",
+ "decision": "SC-019",
+ "workspaceRepository": "Content-Catalyst-LLC/sustainable-catalyst-workspace",
+ "workspaceCommit": "8b77c6e",
+ "packagePath": "packages/sc-shared-research-graph",
+ "note": "Byte-identical copies of the authoritative shared research graph runtime; update only with this tool.",
+ "files": [
+  {
+   "role": "runtime",
+   "kind": "script",
+   "path": "sc-shared-research-graph-runtime.js",
+   "workspacePath": "packages/sc-shared-research-graph/dist/sc-shared-research-graph-runtime.js",
+   "sha256": "0f99726eb052ddb453f0ee87a2d0546f4e0ea3504dba5fabe718110d64193746",
+   "integrity": "sha384-zxB2Bpcw47R/j70pEyoE7uhKWaIiNrp4/vC0Jx93rGE14fONywQM3vjbOSI1Q9/p",
+   "bytes": 30148
+  },
+  {
+   "role": "styles",
+   "kind": "stylesheet",
+   "path": "sc-shared-research-graph-runtime.css",
+   "workspacePath": "packages/sc-shared-research-graph/dist/sc-shared-research-graph-runtime.css",
+   "sha256": "b8507da23c18c471e4720f61a43ac0e3a282c99ad146b8feed2f24af8dd485f3",
+   "integrity": "sha384-D6B3wItxH04Q4iIruBHyJ/Y7vl/0AD9sZQqruQ7x3lhCVbLmedpVlXszu3slLPy2",
+   "bytes": 17417
+  },
+  {
+   "role": "contract-schema",
+   "kind": "schema",
+   "path": "sc-shared-research-graph-1.1.schema.json",
+   "workspacePath": "schemas/sc-shared-research-graph-1.1.schema.json",
+   "sha256": "ad4bb7dfa506496120933fe7b3c2c32f6c41c216508909bdbcf9e73c2d952a39",
+   "integrity": "sha384-HMihE71pkMJxiM6pXJjGVGEJyCO78CptQUYTADkh4fEcCadK1C5wdVE8jTD82fks",
+   "bytes": 3483
+  }
+ ]
+}
